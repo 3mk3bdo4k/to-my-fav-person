@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>رسالة الي اعز الناس الى قلبي ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.box{
+  background:white;
+  padding:30px;
+  width:90%;
+  max-width:400px;
+  text-align:center;
+  border-radius:20px;
+  box-shadow:0 15px 30px rgba(0,0,0,.2);
+}
+
+h1{color:#ff4d6d}
+
+input{
+  padding:10px;
+  width:80%;
+  border-radius:20px;
+  border:1px solid #ccc;
+  text-align:center;
+  font-size:16px;
+}
+
+button{
+  margin-top:15px;
+  padding:10px 25px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{background:#ff1e4d}
+
+/* Modal */
+.modal{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:5;
+}
+
+.modal-content{
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  max-width:400px;
+  text-align:center;
+  font-size:20px;
+}
+
+/* قلوب */
+.heart{
+  position:absolute;
+  color:#ff4d6d;
+  animation:float 5s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1}
+  to{transform:translateY(-10vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- كلمة السر -->
+<div class="box" id="passwordBox">
+  <h1>🔒 رسالة سرية</h1>
+  <p>ادخل كلمة السر</p>
+  <input type="password" id="passwordInput" placeholder="كلمة السر">
+  <br>
+  <button onclick="checkPassword()">دخول 💌</button>
+  <p id="error" style="color:red"></p>
+</div>
+
+<!-- نافذة الرسالة -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <p id="typedText"></p>
+    <button onclick="closeMessage()">إغلاق</button>
+  </div>
+</div>
+
+<script>
+const correctPassword = "9/3/2010"; // غير كلمة السر من هنا
+const text = "هو مفيش مناسبه للكلام ده بس ده مش مستاهل مناسبة عشان اقدر اعبر بنسبه 1% لحد من اغلى الناس لقلبي بجد بصي بجد حابب أقولك شكرا من قلبي يمكن احنا عرفنا بعض من فتره مش كبيره بس وجودك جنبي فرق معايا أكتر ما تتخيلي و كلامك و هزارك و طريقتك خلت الايام اخف بكتير وانتي من الناس اللي الواحد بيبقى مبسوط انه عرفهم حتى لو صدفه ومن ورا شاشه و شكرا ع وقتك و اهتمامك و كل مره حسستيني اني مش لوحدي و يارب دايما تفضلي مبسوطه و ناجحه و انا مبسوط اني عرفتك بجد و يارب منتحرمش من بعض  
+";
+
+let index = 0;
+
+function checkPassword(){
+  const input = document.getElementById("passwordInput").value;
+  if(input === correctPassword){
+    document.getElementById("passwordBox").style.display="none";
+    openMessage();
+  }else{
+    document.getElementById("error").innerText="كلمة السر غلط ❌";
+  }
+}
+
+function openMessage(){
+  document.getElementById("modal").style.display="flex";
+  document.getElementById("music").play();
+  typeWriter();
+  for(let i=0;i<20;i++) createHeart();
+}
+
+function typeWriter(){
+  if(index < text.length){
+    document.getElementById("typedText").innerHTML += text.charAt(index);
+    index++;
+    setTimeout(typeWriter, 80); // سرعة الكتابة
+  }
+}
+
+function closeMessage(){
+  document.getElementById("modal").style.display="none";
+}
+
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=Math.random()*20+15+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+</script>
+
+</body>
+</html>
